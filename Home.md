@@ -1,5 +1,4 @@
-## Welcome to the MyMagicWorld wiki!
-#### MyMagicWorld游戏本体：（branch：mw）
+## MagicWorld游戏本体：（branch：mw）
 <!-- world/
 
  ├── world.py   
