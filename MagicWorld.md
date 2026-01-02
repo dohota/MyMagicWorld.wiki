@@ -60,13 +60,22 @@ src/main.cpp：用于创建窗口，开始游戏（world）
 
 
 ## 大项目可以写成这样：
-<!-- world/
+src/main.cpp：用于创建窗口，开始游戏（world）
+
+    /world：
  ├── world.py        
  ├── ecs.py          # entity / component / system 管理
  ├── chunk_manager.py
- ├── event_bus.py    #事件系统，job system什么的 --> 事件总线让系统间只通过“事件”通信，降低依赖
+ ├── event_bus.py    #事件总线让system之间只通过“事件”通信
+
 一个chunk是一个实体，包含很多block。特殊block可被当作实体
- world/
+#### Job Graph： 把各种system的update方法拆成很多极小的任务（Job），用“依赖关系图”而不是“调用顺序”来驱动执行。如：更新 128 个 Transform
+#### 传统模型（单线程思维）：函数调用 + Tick：顺序是“人为规定的”，大量时间在 等，很难自动并行改一个模块就可能破全局顺序
+Scheduler（调度器）负责：找到“没有依赖”的 Job，分配到线程池，动态负载均衡，尽量减少线程空转。即job graph基于线程池之上，线程池又基于os给的线程/进程
+
+***
+
+ /world：
  ├── world.py  # 生命周期 & 总调度
  ├── chunk.py
  ├── chunk_manager.py
@@ -75,13 +84,13 @@ src/main.cpp：用于创建窗口，开始游戏（world）
  ├── world_gen.py
  ├── save_load.py
 
-ecs/
+/ecs：
  ├── entity.py
  ├── component.py
  ├── system.py
  ├── ecs_world.py
 
-gameobject/
+/gameobject：
  ├── player.py
  ├── item_entity.py
  ├── components/
@@ -92,7 +101,7 @@ gameobject/
  │   ├── inventory.py
  │   └── camera.py
 
-systems/
+/systems：
     render_system/
         ├── renderer.py
         ├── camera.py
@@ -109,7 +118,7 @@ systems/
     ├── combat_system.py
     ├── pickup_system.py
 
-core/
+/core：
  ├── input.py
  ├── keybinds.py
  ├── ui/
