@@ -30,5 +30,18 @@ ecs状态机：增加/删除组件（一般为空结构体），来达到状态�
 ├─────────────────────────┤
 │   Platform Layer        │ ← OS / Input / File 硬件层
 
-***
+
 复杂UI+事件驱动，配置系统（热更新），编辑器工具，复杂剧情模式 可能不适合完全ecs化，可能需要回归传统的oop
+
+***
+mc类游戏：chunk固定网格（如16*16*256），chunk是调度单位，存储单位，网络单位
+现代大地图：人工划分不同区域——————复杂的mc引擎也得学习其空间剪裁+巨型不规则地形+网络同步
+unity dots：c#+ecs模式，适合做大型mc
+
+***
+component manager:负责组件的存储方式，生命周期，查询接口，内存布局，并发安全，读写访问声明，查询缓存 （存组件数据，entity-》index映射，提供查询接口）
+参考hybrid：基础组件——soa storage，稳定组合——archetype，动态实体——sparse storage
+system manager:管理，调度多个system
+entity manager:不存组件数据（也不碰内存布局），分配entity id，管理generation
+world:只读，只负责调度；跨系统获取资源；网络同步与回放；维护时间系统
+world manager （engine）：进行world的切换
